@@ -1,0 +1,22 @@
+export const endpoints = {
+  health: "/health",
+  projects: "/projects",
+  project: (projectId: string) => `/projects/${projectId}`,
+  archiveProject: (projectId: string) => `/projects/${projectId}/archive`,
+  projectRuns: (projectId: string) => `/projects/${projectId}/runs`,
+  modes: "/modes",
+  mode: (modeKey: string) => `/modes/${modeKey}`,
+  runs: "/runs",
+  run: (runId: string) => `/runs/${runId}`,
+  startRun: (runId: string) => `/runs/${runId}/start`,
+  selectConcept: (runId: string) => `/runs/${runId}/select-concept`,
+  submitAnswers: (runId: string) => `/runs/${runId}/answers`,
+  regenerateConcepts: (runId: string) => `/runs/${runId}/regenerate-concepts`,
+  evaluateRun: (runId: string) => `/runs/${runId}/evaluate`,
+  modeProposals: "/mode-proposals",
+  modeProposal: (proposalId: string) => `/mode-proposals/${proposalId}`,
+  regenerateModeProposal: (proposalId: string) => `/mode-proposals/${proposalId}/regenerate`,
+  acceptModeProposal: (proposalId: string) => `/mode-proposals/${proposalId}/accept`,
+  indexKnowledge: "/knowledge/index",
+  searchKnowledge: "/knowledge/search"
+};

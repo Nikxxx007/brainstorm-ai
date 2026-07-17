@@ -1,0 +1,51 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 42 30% 96%;
+  --foreground: 212 28% 12%;
+  --surface: 0 0% 100%;
+  --surface-foreground: 212 28% 12%;
+  --muted: 40 18% 90%;
+  --muted-foreground: 214 12% 39%;
+  --primary: 158 74% 23%;
+  --primary-foreground: 42 35% 97%;
+  --accent: 10 83% 58%;
+  --accent-foreground: 0 0% 100%;
+  --destructive: 0 72% 48%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 38 17% 82%;
+  --input: 38 17% 82%;
+  --ring: 158 74% 23%;
+  --font-sans: "Aptos", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Fraunces", "Iowan Old Style", "Georgia", serif;
+  --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
+}
+
+* {
+  border-color: hsl(var(--border));
+}
+
+html {
+  min-height: 100%;
+}
+
+body {
+  min-height: 100%;
+  background:
+    linear-gradient(rgba(29, 78, 216, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(29, 78, 216, 0.035) 1px, transparent 1px),
+    hsl(var(--background));
+  background-size: 28px 28px;
+  color: hsl(var(--foreground));
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background: hsl(var(--accent) / 0.22);
+}
+
+.text-balance {
+  text-wrap: balance;
+}

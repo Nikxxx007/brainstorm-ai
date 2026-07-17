@@ -1,0 +1,71 @@
+key: linkedin_post
+name: LinkedIn Post
+description: Create a professional LinkedIn post from rough ideas and personal knowledge.
+
+required_inputs:
+  - topic
+  - target_audience
+  - opinion
+  - personal_example
+
+retrieval:
+  folders:
+    - Posts
+    - Ideas
+    - Experience
+    - Technical Notes
+  tags:
+    - linkedin
+    - writing
+    - backend
+    - career
+  max_chunks: 8
+
+research:
+  web_search_enabled: false
+  max_results: 5
+  search_depth: basic
+
+generation:
+  concepts_count: 3
+  output_format:
+    - title
+    - angle
+    - summary
+    - why_it_works
+    - risks
+    - questions
+
+clarification:
+  max_questions: 3
+  question_focus:
+    - personal example
+    - audience
+    - conflict/tension
+    - tone
+
+refinement:
+  style_rules:
+    - Use direct language.
+    - Avoid corporate buzzwords.
+    - Prefer concrete examples.
+    - Keep paragraphs short.
+    - Make the opinion clear.
+
+quality_criteria:
+  - key: hook_strength
+    description: The opening creates tension or curiosity.
+  - key: specificity
+    description: The text includes concrete situations, examples, or details.
+  - key: originality
+    description: The idea is not generic or obvious.
+  - key: personal_experience
+    description: The text feels grounded in real experience.
+  - key: discussion_potential
+    description: The ending can trigger comments.
+  - key: clarity
+    description: The point is easy to understand.
+
+save:
+  output_folder: Generated/LinkedIn
+  filename_template: "{date}-{slug}.md"

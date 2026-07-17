@@ -1,0 +1,74 @@
+key: app_idea
+name: App Idea Discovery
+description: Explore and refine a product/app idea.
+
+required_inputs:
+  - problem
+  - target_user
+  - desired_outcome
+
+retrieval:
+  folders:
+    - Projects
+    - Startup Ideas
+    - Pain Points
+    - Research
+  tags:
+    - startup
+    - product
+    - mvp
+    - idea
+  max_chunks: 8
+
+research:
+  web_search_enabled: false
+  max_results: 5
+  search_depth: basic
+
+generation:
+  concepts_count: 3
+  output_format:
+    - title
+    - problem
+    - target_user
+    - solution
+    - mvp_scope
+    - risks
+    - questions
+
+clarification:
+  max_questions: 5
+  question_focus:
+    - pain intensity
+    - user segment
+    - frequency of problem
+    - existing alternatives
+    - distribution
+    - monetization
+
+refinement:
+  style_rules:
+    - Make the target user narrow.
+    - Keep the MVP small enough for a solo builder.
+    - Separate assumptions from evidence.
+    - Include distribution and monetization risks.
+
+quality_criteria:
+  - key: pain_clarity
+    description: The user pain is specific and understandable.
+  - key: target_user_specificity
+    description: The target user is narrow enough.
+  - key: mvp_simplicity
+    description: The first version is small enough to build.
+  - key: distribution_realism
+    description: There is a realistic way to reach users.
+  - key: monetization_logic
+    description: There is at least a plausible business model.
+  - key: differentiation
+    description: The idea is not a generic copy.
+  - key: build_feasibility
+    description: It is feasible for a small team or solo builder.
+
+save:
+  output_folder: Generated/App Ideas
+  filename_template: "{date}-{slug}.md"
